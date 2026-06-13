@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="header">
+      <div class="header-icon">✨</div>
+      <h1 class="app-title">Habit Tracker</h1>
+      <p class="app-subtitle">สร้างนิสัยดี ทีละก้าว</p>
+    </header>
+
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-tab="today">📋 Today</button>
+      <button class="tab-btn" data-tab="calendar">📅 Calendar</button>
+    </nav>
+
+    <main class="main-content">
+
+      <!-- Today Tab -->
+      <div id="today-tab" class="tab-pane">
+        <div class="input-card">
+          <label class="input-label" for="habitInput">เพิ่ม Habit ใหม่</label>
+          <div class="input-row">
+            <input
+              type="text"
+              id="habitInput"
+              class="habit-input"
+              placeholder="เช่น ออกกำลังกาย, อ่านหนังสือ..."
+              maxlength="60"
+            />
+            <button class="add-btn" id="addBtn">
+              <span class="btn-icon">+</span>
+              <span class="btn-text">Add</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="habits-section">
+          <div class="section-header">
+            <h2 class="section-title">Habits ของคุณ</h2>
+            <span class="habit-count" id="habitCount">0 รายการ</span>
+          </div>
+          <ul class="habit-list" id="habitList">
+            <li class="empty-state" id="emptyState">
+              <div class="empty-icon">🌱</div>
+              <p>ยังไม่มี Habit เพิ่มนิสัยดีๆ ของคุณด้านบน!</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Calendar Tab -->
+      <div id="calendar-tab" class="tab-pane hidden">
+        <div class="calendar-card">
+          <div class="cal-nav">
+            <button class="cal-nav-btn" id="prevMonth">&#8249;</button>
+            <h2 class="cal-month-label" id="calMonthLabel"></h2>
+            <button class="cal-nav-btn" id="nextMonth">&#8250;</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>อา</span><span>จ</span><span>อ</span>
+            <span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <div class="legend-item"><span class="cal-dot dot-green"></span>ครบทุก Habit</div>
+            <div class="legend-item"><span class="cal-dot dot-yellow"></span>บางส่วน</div>
+            <div class="legend-item"><span class="cal-dot dot-red"></span>ยังไม่ได้ทำ</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
